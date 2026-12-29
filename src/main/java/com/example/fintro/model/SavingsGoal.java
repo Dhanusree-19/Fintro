@@ -1,5 +1,6 @@
-﻿package com.example.fintro.model;
+package com.example.fintro.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -9,6 +10,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Index;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
@@ -16,6 +18,8 @@ import jakarta.validation.constraints.Positive;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import org.hibernate.annotations.Check;
 
 @Entity
@@ -49,9 +53,14 @@ public class SavingsGoal {
     @Column(nullable = false)
     private LocalDateTime updatedAt;
 
+    @JsonIgnore
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
+
+    @JsonIgnore
+    @OneToMany(mappedBy = "savingsGoal", fetch = FetchType.LAZY)
+    private List<SavingsContribution> contributions = new ArrayList<>();
 
     protected SavingsGoal() {
         // Required by JPA.
@@ -119,5 +128,9 @@ public class SavingsGoal {
 
     public void setUser(User user) {
         this.user = user;
+    }
+
+    public List<SavingsContribution> getContributions() {
+        return contributions;
     }
 }

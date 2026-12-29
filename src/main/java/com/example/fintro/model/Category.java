@@ -1,17 +1,22 @@
-﻿package com.example.fintro.model;
+package com.example.fintro.model;
 
 import com.example.fintro.enums.CategoryType;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(
@@ -33,6 +38,10 @@ public class Category {
 
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
+
+    @JsonIgnore
+    @OneToMany(mappedBy = "category", fetch = FetchType.LAZY)
+    private List<Transaction> transactions = new ArrayList<>();
 
     protected Category() {
         // Required by JPA.
@@ -65,5 +74,9 @@ public class Category {
 
     public LocalDateTime getCreatedAt() {
         return createdAt;
+    }
+
+    public List<Transaction> getTransactions() {
+        return transactions;
     }
 }
