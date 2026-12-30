@@ -116,14 +116,18 @@ public class TransactionServiceImpl implements TransactionService {
     @Transactional(readOnly = true)
     public BigDecimal getTotalIncome(Long userId) {
         findUser(userId);
-        return transactionRepository.sumAmountByUserAndTransactionType(userId, TransactionType.INCOME);
+        return Objects.requireNonNullElse(
+                transactionRepository.sumAmountByUserAndTransactionType(userId, TransactionType.INCOME),
+                BigDecimal.ZERO);
     }
 
     @Override
     @Transactional(readOnly = true)
     public BigDecimal getTotalExpenses(Long userId) {
         findUser(userId);
-        return transactionRepository.sumAmountByUserAndTransactionType(userId, TransactionType.EXPENSE);
+        return Objects.requireNonNullElse(
+                transactionRepository.sumAmountByUserAndTransactionType(userId, TransactionType.EXPENSE),
+                BigDecimal.ZERO);
     }
 
     @Override
@@ -215,6 +219,3 @@ public class TransactionServiceImpl implements TransactionService {
         }
     }
 }
-
-
-
